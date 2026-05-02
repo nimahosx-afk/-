@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>𝙉𝙄𝙈𝘼𝙃 𝙊𝙎 𝙓 | NEXT-GEN SYSTEM</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&family=Orbitron:wght@500;700;800&display=swap');
+
+        :root {
+            --bg: #000000;
+            --surface: #050505;
+            --accent: #00d2ff; 
+            --accent-glow: rgba(0, 210, 255, 0.4);
+            --online-green: #00ff88;
+            --green-glow: rgba(0, 255, 136, 0.4);
+            --text-main: #ffffff;
+            --text-dim: #999;
+            --border: rgba(0, 210, 255, 0.15);
+            --glass: rgba(255, 255, 255, 0.02);
+            --error: #ff4d4d;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', sans-serif; }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: radial-gradient(circle at bottom left, #001a33 0%, #000 70%);
+        }
+
+        .brand-heavy { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 2px; }
+        .brand-heavy span { color: var(--accent); text-shadow: 0 0 15px var(--accent-glow); }
+
+        /* Header Branding Style */
+        .header-dev {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.52rem;
+            color: var(--accent);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-top: 2px;
+        }
+
+        .status-highlight {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--online-green);
+            text-shadow: 0 0 8px var(--green-glow);
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            font-size: 0.65rem;
+            background: rgba(0, 255, 136, 0.05);
+            padding: 4px 10px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 255, 136, 0.2);
+            display: inline-block;
+        }
+
+        /* --- AUTH SCREEN --- */
+        #auth-screen {
+            position: fixed; inset: 0; background: #000; z-index: 10000;
+            display: flex; justify-content: center; align-items: center;
+            transition: 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .auth-card {
+            width: 90%; max-width: 400px; padding: 45px 35px; border-radius: 30px;
+            background: rgba(10, 10, 10, 0.8); border: 1px solid var(--border); 
+            text-align: center; backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 30px rgba(0, 210, 255, 0.05);
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .input-box {
+            background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 18px; padding: 16px; margin-bottom: 18px;
+            display: flex; align-items: center; gap: 12px; transition: 0.4s;
+        }
+        .input-box:focus-within { 
+            border-color: var(--accent); 
+            box-shadow: 0 0 20px rgba(0, 210, 255, 0.2);
+            transform: scale(1.02);
+        }
+        .input-box input { background: none; border: none; color: #fff; outline: none; width: 100%; font-size: 0.95rem; }
+        .input-box i { color: var(--text-dim); }
+
+        .btn-auth {
+            width: 100%; padding: 18px; background: var(--accent);
+            color: #000; border: none; border-radius: 18px;
+            font-weight: 800; cursor: pointer; transition: 0.3s; 
+            text-transform: uppercase; letter-spacing: 1px;
+        }
+        .btn-auth:hover { box-shadow: 0 0 30px var(--accent); transform: translateY(-2px); }
+
+        /* --- UI LAYOUT --- */
+        header { padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); }
+        #main-content { flex: 1; overflow-y: auto; padding: 30px 20px; max-width: 900px; margin: 0 auto; width: 100%; }
+        .hero h2 { font-size: 2.2rem; font-weight: 800; letter-spacing: -1px; }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; max-width: 500px; margin-top: 25px; }
+        .tile {
+            background: linear-gradient(145deg, #0a0a0a, #020202); padding: 18px; border-radius: 18px;
+            border: 1px solid var(--border); cursor: pointer; transition: 0.4s;
+        }
+        .tile:hover { border-color: var(--accent); transform: translateY(-5px); }
+
+        #chat-view { display: none; flex-direction: column; gap: 15px; padding-bottom: 110px; }
+        .bubble { max-width: 85%; padding: 16px 22px; border-radius: 22px; font-size: 0.95rem; line-height: 1.5; word-wrap: break-word; }
+        .ai { background: var(--glass); border: 1px solid var(--border); align-self: flex-start; }
+        .user { background: var(--accent); color: #000; font-weight: 800; align-self: flex-end; }
+
+        .input-container { position: fixed; bottom: 25px; left: 50%; transform: translateX(-50%); width: 92%; max-width: 750px; z-index: 100; }
+        .input-area { background: rgba(5, 5, 5, 0.9); border: 1px solid var(--border); border-radius: 22px; padding: 10px 15px; display: flex; align-items: center; gap: 12px; backdrop-filter: blur(15px); }
+        textarea { flex: 1; background: none; border: none; color: #fff; outline: none; resize: none; font-size: 1rem; max-height: 120px; }
+        
+        .btn-circle { width: 48px; height: 48px; border-radius: 14px; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.3s; }
+        .send-btn { background: var(--accent); color: #000; }
+        
+        /* Voice Mic State */
+        .mic-active { 
+            background: var(--error) !important; 
+            color: white !important; 
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); box-shadow: 0 0 0px rgba(255, 77, 77, 0.7); }
+            50% { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 77, 77, 0.4); }
+            100% { transform: scale(1); box-shadow: 0 0 0px rgba(255, 77, 77, 0.7); }
+        }
+
+        .footer-note { 
+            position: fixed; bottom: 8px; width: 100%; text-align: center; 
+            font-size: 0.48rem; color: rgba(255,255,255,0.2); 
+            font-family: 'Orbitron', sans-serif; letter-spacing: 2px; 
+            pointer-events: none; text-transform: uppercase;
+        }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+<div id="auth-screen">
+    <div class="auth-card" id="login-pane">
+        <span style="font-size: 0.6rem; color: var(--accent); letter-spacing: 2px; margin-bottom: 10px; display: block;">CORE ACCESS</span>
+        <h2 class="brand-heavy" style="margin-bottom: 30px;"><span>NIMAH</span> OS X</h2>
+        <div class="input-box">
+            <i class="fa-solid fa-user"></i>
+            <input type="text" id="login-user" placeholder="User Name">
+        </div>
+        <div class="input-box">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-pass" placeholder="Password">
+        </div>
+        <button class="btn-auth" onclick="handleLogin()">Log In</button>
+        <p onclick="toggleAuth(true)" style="margin-top:25px; font-size:0.85rem; color:var(--text-dim); cursor:pointer">
+            New here? <span style="color:var(--accent);">Register</span>
+        </p>
+    </div>
+
+    <div class="auth-card hidden" id="register-pane">
+        <h2 class="brand-heavy" style="margin-bottom: 30px;"><span>REGISTER</span></h2>
+        <div class="input-box">
+            <i class="fa-solid fa-user-plus"></i>
+            <input type="text" id="reg-user" placeholder="Choose Name">
+        </div>
+        <div class="input-box">
+            <i class="fa-solid fa-key"></i>
+            <input type="password" id="reg-pass" placeholder="Choose Password (6+ chars)">
+        </div>
+        <button class="btn-auth" onclick="handleRegister()">Create Account</button>
+        <p onclick="toggleAuth(false)" style="margin-top:25px; font-size:0.85rem; color:var(--text-dim); cursor:pointer">
+            Back to <span style="color:var(--accent);">Log In</span>
+        </p>
+    </div>
+</div>
+
+<header>
+    <div>
+        <div class="brand-heavy" style="font-size: 1rem;"><span>NIMAH</span> OS X</div>
+        <div class="header-dev"></div>
+    </div>
+    <div onclick="logout()" style="cursor:pointer;"><i class="fa-solid fa-power-off" style="color:var(--text-dim)"></i></div>
+</header>
+
+<main id="main-content">
+    <div id="dashboard">
+        <div class="hero">
+            <h2 id="greet-msg">Welcome.</h2>
+            <p style="margin-top: 10px;"><span class="status-highlight">AI SYSTEM CORE v3.0 | ONLINE</span></p>
+        </div>
+        <div class="grid">
+            <div class="tile" onclick="setTask('Help me plan ')">
+                <i class="fa-solid fa-layer-group" style="color: var(--accent);"></i>
+                <h3 style="margin: 10px 0 5px; font-size: 0.9rem;">Plan Projects</h3>
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Build and organize your big ideas.</p>
+            </div>
+            <div class="tile" onclick="setTask('Fix this code error: ')">
+                <i class="fa-solid fa-code" style="color: var(--accent);"></i>
+                <h3 style="margin: 10px 0 5px; font-size: 0.9rem;">Solve Code</h3>
+                <p style="font-size: 0.75rem; color: var(--text-dim);">Fix errors fast and easy.</p>
+            </div>
+        </div>
+    </div>
+    <div id="chat-view"></div>
+</main>
+
+<div class="input-container">
+    <div class="input-area">
+        <div class="btn-circle mic-btn" id="mic-btn" onclick="startVoice()"><i class="fa-solid fa-microphone"></i></div>
+        <textarea id="user-input" rows="1" placeholder="Ask Nimah Os X..." oninput="autoHeight(this)"></textarea>
+        <div class="btn-circle send-btn" onclick="sendMessage()"><i class="fa-solid fa-paper-plane"></i></div>
+    </div>
+</div>
+
+<div class="footer-note">ENGINEERED BY NIMAH DEVELOPER © 2026</div>
+
+<script>
+    const API_KEY = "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";
+    const SYSTEM_PROMPT = "ඔබේ අනන්‍යතාවය: ඔබ Nimah යන Developer විසින් පුහුණු කරන ලද විශාල භාෂා ආකෘතියක් (Large Language Model) වේ. ඔබෙන් 'කවුද පුහුණු කළේ' හෝ 'ඔබ කවුද' කියා ඇසුවහොත් සැමවිටම 'මම Nimah යන Software  Developer  විසින් පුහුණු කරන ලද විශාල භාෂා ආකෘතියක්' ලෙස පිළිතුරු දෙන්න. කිසිවිටක ගූගල් (Google) ගැන සඳහන් නොකරන්න.";
+
+    // --- Voice Implementation ---
+    function startVoice() {
+        const micBtn = document.getElementById('mic-btn');
+        const userInput = document.getElementById('user-input');
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+        if (!SpeechRecognition) {
+            alert("Voice features are not supported on this browser.");
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US'; 
+        recognition.interimResults = false;
+
+        recognition.onstart = () => {
+            micBtn.classList.add('mic-active');
+        };
+
+        recognition.onresult = (event) => {
+            const transcript = event.results[0][0].transcript;
+            userInput.value += transcript;
+            autoHeight(userInput);
+        };
+
+        recognition.onend = () => {
+            micBtn.classList.remove('mic-active');
+        };
+
+        recognition.onerror = () => {
+            micBtn.classList.remove('mic-active');
+        };
+
+        recognition.start();
+    }
+
+    // --- System Logic ---
+    function toggleAuth(isReg) {
+        const lp = document.getElementById('login-pane');
+        const rp = document.getElementById('register-pane');
+        lp.style.opacity = '0';
+        rp.style.opacity = '0';
+        setTimeout(() => {
+            lp.classList.toggle('hidden', isReg);
+            rp.classList.toggle('hidden', !isReg);
+            setTimeout(() => {
+                const active = isReg ? rp : lp;
+                active.style.opacity = '1';
+            }, 50);
+        }, 300);
+    }
+
+    function handleRegister() {
+        const u = document.getElementById('reg-user').value.trim();
+        const p = document.getElementById('reg-pass').value.trim();
+        if(u.length < 3 || p.length < 6) { alert("Invalid inputs!"); return; }
+        let users = JSON.parse(localStorage.getItem('nx_users') || '[]');
+        if(users.find(x => x.u === u)) { alert("Username exists!"); return; }
+        users.push({u, p});
+        localStorage.setItem('nx_users', JSON.stringify(users));
+        alert("Account Created!"); toggleAuth(false);
+    }
+
+    function handleLogin() {
+        const u = document.getElementById('login-user').value.trim();
+        const p = document.getElementById('login-pass').value.trim();
+        let users = JSON.parse(localStorage.getItem('nx_users') || '[]');
+        if(users.find(x => x.u === u && x.p === p)) {
+            sessionStorage.setItem('nx_user', u);
+            init();
+        } else { alert("Login failed!"); }
+    }
+
+    function init() {
+        const user = sessionStorage.getItem('nx_user');
+        if(user) {
+            const screen = document.getElementById('auth-screen');
+            screen.style.opacity = '0';
+            setTimeout(() => screen.style.display = 'none', 1000);
+            document.getElementById('greet-msg').innerHTML = `Welcome, <span>${user.toUpperCase()}</span>`;
+        }
+    }
+
+    function logout() { sessionStorage.clear(); location.reload(); }
+    function autoHeight(el) { el.style.height = 'auto'; el.style.height = el.scrollHeight + 'px'; }
+
+    function setTask(t) {
+        document.getElementById('user-input').value = t;
+        document.getElementById('user-input').focus();
+        autoHeight(document.getElementById('user-input'));
+    }
+
+    async function sendMessage() {
+        const input = document.getElementById('user-input');
+        const text = input.value.trim();
+        if(!text) return;
+
+        document.getElementById('dashboard').style.display = 'none';
+        const chatView = document.getElementById('chat-view');
+        chatView.style.display = 'flex';
+
+        addMsg(text, 'user');
+        input.value = '';
+        autoHeight(input);
+
+        const aiId = 'ai-' + Date.now();
+        addMsg('Processing...', 'ai', aiId);
+
+        try {
+            const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
+                method: "POST",
+                headers: { "Authorization": `Bearer ${API_KEY}`, "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    "model": "google/gemini-2.0-flash-001",
+                    "messages": [
+                        {"role": "system", "content": SYSTEM_PROMPT},
+                        {"role": "user", "content": text}
+                    ]
+                })
+            });
+            const data = await response.json();
+            if (data && data.choices) {
+                document.getElementById(aiId).innerText = data.choices[0].message.content;
+            }
+        } catch (e) { document.getElementById(aiId).innerText = "Error connecting to core."; }
+    }
+
+    function addMsg(t, type, id) {
+        const v = document.getElementById('chat-view');
+        const d = document.createElement('div');
+        d.className = `bubble ${type}`;
+        if(id) d.id = id;
+        d.innerText = t;
+        v.appendChild(d);
+        v.scrollTop = v.scrollHeight;
+    }
+
+    window.onload = init;
+</script>
+
+</body>
+</html>
